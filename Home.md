@@ -12,3 +12,4 @@ This lists changes I would like to make:
 * Range loops, also boost::range?
 * Line length to clang format? Lines too long. Conditions can be factored out in if statements.
 * Replace std::function with auto, template or another inplaced version
+* Reorder member variables to reduce unnecessary packing and less cache misses by joining frequently used data together. Be careful about shared memory as it locks the whole cache line
