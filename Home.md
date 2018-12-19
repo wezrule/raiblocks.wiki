@@ -10,3 +10,5 @@ This lists changes I would like to make:
 * Docker images for ci don't need to build boost, as 1.66 seems to be already installed.
 * Use more std algorithms
 * Range loops, also boost::range?
+* Line length to clang format? Lines too long. Conditions can be factored out in if statements.
+* Replace std::function with auto, template or another inplaced version
