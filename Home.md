@@ -1,0 +1,12 @@
+This lists changes I would like to make:
+* Replace std::bind with lambda
+* Template parameters need better names
+* Template parameters need type trait constraints
+* Wiki "Build instructions" incorrect boost path
+* Use flat_map, sorted vector or custom block allocator for std::map
+* Profile hot path and improve efficiencies there
+* Add code coverage reports
+* Add clang-tidy to pipeline
+* Docker images for ci don't need to build boost, as 1.66 seems to be already installed.
+* Use more std algorithms
+* Range loops, also boost::range?
