@@ -85,3 +85,4 @@ auto result = ranges::accumulate(list_probable_rep_weights, static_cast<rai::uin
 (I'm sure there's many other useful algorithms that can be used...).
 * Can precompiled headers speed up build? It's mostly dependencies which take time I think. Need to measure.
 * Too many public variables. Encapsulation, well defined inheritances...
+* rpc.hpp mrai_ should be swapped to be consistent
