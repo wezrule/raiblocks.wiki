@@ -41,7 +41,7 @@ https://github.com/WG21-SG14/SG14/blob/master/SG14/inplace_function.h
 Or even make your own:
 https://www.youtube.com/watch?v=VY83afAJUIg
 
-* Reorder member variables to reduce unnecessary packing and less cache misses by joining frequently used data together. Be careful about shared memory as it locks the whole cache line
+* Reorder member variables to reduce unnecessary packing and less cache misses by joining frequently used data together. Be careful about shared memory as it locks the whole cache line. https://stackoverflow.com/questions/892767/optimizing-member-variable-order-in-c
 * Common.hpp another place that namespace std is being polluted
 * Investigate if it is possible to run a multi-node (i.e run on both live and beta network at once).
 * .gitmodules references beast
@@ -50,3 +50,30 @@ https://www.youtube.com/watch?v=VY83afAJUIg
 * Avoid allocations.
 Consider using jemalloc. ::operator new(size_t) is most likely a wrapper around std::malloc in most implementations, which is good for large blocks (array/vector), but is inefficient for much smaller ones.
 * Backup representative in case your one goes down?
+* Are shared_ptrs abused?
+* Replace polymorphic inheritance, with static inheritance with templates?
+* Any branches which can be removed? branches which can be removed (make testing harder). if (type == UDP => ).
+* Avoid syntax like this:
+for (auto i (node.wallets.items.begin ()), n (node.wallets.items.end ()); i != n; ++i)
+
+It is the old iterator style for loop, use a ranged for loop (I've seen them elsewhere in the code, but it should be consistent)
+for (auto wallet :: node.wallets.items) { }
+* Why is a std::deque used in node.cpp line 3271? This data structure is generally only used when it is desirable to insert at the beginning (in addition to the end), otherwise a std::vector is more beneficial. 
+* 6 - Raw for loops don't show intent like a standard algorithm does, and I prefer to use an algorithm where possible. In the same area of code, replace the whole loop with something like:
+std::transform(roots.begin(), roots.end(), std::back_inserter(result), [](const auto& root) { return root->election->status.winner; }
+
+Something like:
+for (auto & entry : list_probable_rep_weights ())
+{
+ result = result + entry.rep_weight.number ();
+}
+
+Can be replaced with:
+auto result = std::accumulate(list_probable_rep_weights.begin(), list_probable_rep_weights.end(), static_cast<rai::uint128_t>(0), [](auto count, auto& entry) { return count + entry.rep_weight.number (); }
+
+Or even better with ranges v3 library it becomes:
+auto result = ranges::accumulate(list_probable_rep_weights, static_cast<rai::uint128_t>(0), [](auto count, auto& entry) { return count + entry.rep_weight.number (); }
+
+(I'm sure there's many other useful algorithms that can be used...).
+* Can precompiled headers speed up build? It's mostly dependencies which take time I think. Need to measure.
+* Too many public variables. Encapsulation, well defined inheritances...
