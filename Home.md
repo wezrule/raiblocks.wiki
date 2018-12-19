@@ -33,6 +33,9 @@ https://www.appveyor.com/docs/windows-images-software/#boost
 
 It makes sense to remove cache as well, but this causes ccache to not be found in travis when using apt-get. I've left it as is. It is also recommended to call apt-get update when calling apt-get install due to, but the ci probably doesn't. Docker uses intermediate caches for each command which is not available in ci by default in general.
 
+Use intermediate cache with travis?
+Boost from a repository? TODO figure out best course of action
+
 * Use more std algorithms
 * Range loops, also boost::range?
 * Line length to clang format? Lines too long. Conditions can be factored out in if statements.
