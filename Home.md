@@ -1,16 +1,52 @@
 This lists changes I would like to make:
-* Replace std::bind with lambda
-* Template parameters need better names
-* Template parameters need type trait constraints
+* Replace std::bind with lambda:
+
+https://stackoverflow.com/questions/15598607/when-should-i-use-stdbind
+
+std::bind will probably be deprecated in the future
+https://stackoverflow.com/questions/33835922/why-should-bind-be-deprecated
+
+Scott Meyers - Effective Modern C++ Item 34.
+
+I understand the boost asio/beast examples have used it in the past, but it is going to be a deprecated feature soon.
+
+https://youtu.be/zt7ThwVfap0?t=1511
+* Template parameters need better names. T & F are not descriptive! std uses things like InputIterator (although maybe that's because they have a defined interface?)
+* Template parameters need type trait constraints. Until we have concepts in C++20 it is a good idea to use type traits to assert what the template arguments are (then the comment can be removed)
+https://stackoverflow.com/questions/47698552/how-to-check-if-template-argument-is-a-callable-with-a-given-signature
+
+For instance, boost callable traits:
+https://www.boost.org/doc/libs/1_68_0/libs/callable_traits/doc/html/index.html
+
+https://github.com/nanocurrency/raiblocks/pull/1273/files
 * Wiki "Build instructions" incorrect boost path
-* Use flat_map, sorted vector or custom block allocator, instead of raw std::map
+* Use flat_map, sorted vector or custom block allocator, instead of raw std::map. #define BOOST_POOL_NO_MT#include <boost/pool/pool_alloc.hpp>#include <list>int main(){   typedef boost::fast_pool_allocator<int,     boost::default_user_allocator_new_delete,     boost::details::pool::default_mutex,     64, 128> allocator;   std::list<int, allocator> l;   for (int i = 0; i < 1000; ++i)     l.push_back(i);   l.clear();   boost::singleton_pool<boost::fast_pool_allocator_tag, sizeof(int)>::     purge_memory(); }
+
+From https://theboostcpplibraries.com/boost.pool
+
 * Profile hot path and improve efficiencies there
-* Add code coverage reports
+* Add code coverage reports. Code coverage with gcov & lcov? https://medium.com/@naveen.maltesh/generating-code-coverage-report-using-gnu-gcov-lcov-ee54a4de3f11
 * Add clang-tidy to pipeline
 * Docker images for ci don't need to build boost, as 1.66 seems to be already installed.
 * Use more std algorithms
 * Range loops, also boost::range?
 * Line length to clang format? Lines too long. Conditions can be factored out in if statements.
-* Replace std::function with auto, template or another inplaced version
+* Replace std::function with auto, template or another inplaced version. It can have a SBO like std::string for small callables, otherwise otherwise it allocates.
+
+If using callables as a function argument, then declare it as a template parameter.
+
+From the SG14 (gaming) working group have an implementation:
+https://github.com/WG21-SG14/SG14/blob/master/SG14/inplace_function.h
+
+Or even make your own:
+https://www.youtube.com/watch?v=VY83afAJUIg
+
 * Reorder member variables to reduce unnecessary packing and less cache misses by joining frequently used data together. Be careful about shared memory as it locks the whole cache line
 * Common.hpp another place that namespace std is being polluted
+* Investigate if it is possible to run a multi-node (i.e run on both live and beta network at once).
+* .gitmodules references beast
+* Check that Big5 are noexcept where possible (especially move constructors)
+* Remove operator[] being used with std::map/std::unordered_map. See Effective C++ STL Item. Use find() and an InsertOrUpdate() method.
+* Avoid allocations.
+Consider using jemalloc. ::operator new(size_t) is most likely a wrapper around std::malloc in most implementations, which is good for large blocks (array/vector), but is inefficient for much smaller ones.
+* Backup representative in case your one goes down?
