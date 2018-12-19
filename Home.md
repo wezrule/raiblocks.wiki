@@ -87,3 +87,4 @@ auto result = ranges::accumulate(list_probable_rep_weights, static_cast<rai::uin
 * Too many public variables. Encapsulation, well defined inheritances...
 * rpc.hpp mrai_ should be swapped to be consistent. same with payment & work
 * Order of includes should be grouped by most dependent to least to make sure header files contain all necessary include dependencies to be parsed.
+* common.hpp - make deserialize virtual? seems strange it is not as seems part of the interface. to_bytes could return unique_ptr?
