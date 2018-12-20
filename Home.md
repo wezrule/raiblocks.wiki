@@ -40,6 +40,8 @@ https://github.com/WG21-SG14/SG14/blob/master/SG14/inplace_function.h
 Or even make your own:
 https://www.youtube.com/watch?v=VY83afAJUIg
 
+https://stackoverflow.com/questions/18365532/should-i-pass-an-stdfunction-by-const-reference
+
 * Reorder member variables to reduce unnecessary packing and less cache misses by joining frequently used data together. Be careful about shared memory as it locks the whole cache line. https://stackoverflow.com/questions/892767/optimizing-member-variable-order-in-c
 * Common.hpp another place that namespace std is being polluted
 * Investigate if it is possible to run a multi-node (i.e run on both live and beta network at once).
