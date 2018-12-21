@@ -43,7 +43,7 @@ https://stackoverflow.com/questions/18365532/should-i-pass-an-stdfunction-by-con
 * Reorder member variables to reduce unnecessary packing and less cache misses by joining frequently used data together. Be careful about shared memory as it locks the whole cache line. https://stackoverflow.com/questions/892767/optimizing-member-variable-order-in-c
 * Common.hpp another place that namespace std is being polluted
 * Investigate if it is possible to run a multi-node (i.e run on both live and beta network at once).
-* .gitmodules references beast
+**(done)** * .gitmodules references beast
 * Check that Big5 are noexcept where possible (especially move constructors)
 * Remove operator[] being used with std::map/std::unordered_map. See Effective C++ STL Item. Use find() and an InsertOrUpdate() method.
 * Avoid allocations.
@@ -79,3 +79,4 @@ auto result = ranges::accumulate(list_probable_rep_weights, static_cast<rai::uin
 * rpc.hpp mrai_ should be swapped to be consistent. same with payment & work
 * Order of includes should be grouped by most dependent to least to make sure header files contain all necessary include dependencies to be parsed.
 * common.hpp - make deserialize virtual? seems strange it is not as seems part of the interface. to_bytes could return unique_ptr?
+* lib/utility.hpp, should observer_set, notify() use std::forward for the variadic template?
