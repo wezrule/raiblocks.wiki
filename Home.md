@@ -43,7 +43,7 @@ https://stackoverflow.com/questions/18365532/should-i-pass-an-stdfunction-by-con
 * Reorder member variables to reduce unnecessary packing and less cache misses by joining frequently used data together. Be careful about shared memory as it locks the whole cache line. https://stackoverflow.com/questions/892767/optimizing-member-variable-order-in-c
 * Common.hpp another place that namespace std is being polluted
 * Investigate if it is possible to run a multi-node (i.e run on both live and beta network at once).
-* **(done)** .gitmodules references beast
+* **(done)** ~~.gitmodules references beast~~
 * Check that Big5 are noexcept where possible (especially move constructors)
 * Remove operator[] being used with std::map/std::unordered_map. See Effective C++ STL Item. Use find() and an InsertOrUpdate() method.
 * Avoid allocations.
