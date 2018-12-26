@@ -1,14 +1,14 @@
 This lists changes I would like to make:
-* Replace std::bind with lambda:
+* ~~Replace std::bind with lambda:~~
 
-https://stackoverflow.com/questions/15598607/when-should-i-use-stdbind
+~~https://stackoverflow.com/questions/15598607/when-should-i-use-stdbind~~
 
-std::bind will probably be deprecated in the future
-https://stackoverflow.com/questions/33835922/why-should-bind-be-deprecated
+~~std::bind will probably be deprecated in the future~~
+~~https://stackoverflow.com/questions/33835922/why-should-bind-be-deprecated~~
 
-Scott Meyers - Effective Modern C++ Item 34.
+~~Scott Meyers - Effective Modern C++ Item 34.~~
 
-https://youtu.be/zt7ThwVfap0?t=1511
+~~https://youtu.be/zt7ThwVfap0?t=1511~~
 * Template parameters need better names. T & F are not descriptive! std uses things like InputIterator (although maybe that's because they have a defined interface?)
 * Template parameters need type trait constraints. Until we have concepts in C++20 it is a good idea to use type traits to assert what the template arguments are
 https://stackoverflow.com/questions/47698552/how-to-check-if-template-argument-is-a-callable-with-a-given-signature
