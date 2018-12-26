@@ -82,3 +82,4 @@ auto result = ranges::accumulate(list_probable_rep_weights, static_cast<rai::uin
 * lib/utility.hpp, should observer_set, notify() use std::forward for the variadic template?
 * entry.cpp - a lot of hardcoded strings
 * Multi-lingual?
+* openclwork.cpp use C++ API with exceptions rather than error codes
