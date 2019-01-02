@@ -85,3 +85,4 @@ auto result = ranges::accumulate(list_probable_rep_weights, static_cast<rai::uin
 * openclwork.cpp use C++ API with exceptions rather than error codes
 
 * https://github.com/nanocurrency/raiblocks/wiki/RPC-protocol#wallet-destroy, output has: "destroyed": "1"
+* Config.ini gui
