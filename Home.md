@@ -88,3 +88,4 @@ auto result = ranges::accumulate(list_probable_rep_weights, static_cast<rai::uin
 * Config.ini QT gui
 * Subscribe to events? In Ethereum you can use Websocket or IPC provider, and subscribe to events (needs 2 way communication). Currently we do allow RPC callback which is defined inside config.json.
 * Eco POW in config.ini? Instead of doing it as fast as possible and make the CPU sound like it's taking off. Have an option to sleep in-between? https://1nano.co/receiving-nano/
+* README.md https://travis-ci.org/nanocurrency/raiblocks is incorrect
