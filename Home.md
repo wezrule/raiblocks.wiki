@@ -83,6 +83,7 @@ auto result = ranges::accumulate(list_probable_rep_weights, static_cast<rai::uin
 * entry.cpp - a lot of hardcoded strings
 * Multi-lingual?
 * openclwork.cpp use C++ API with exceptions rather than error codes
-* opencl not enabled by default. My CPU fan sounds like it going to take off!
+* opencl not enabled by default. My CPU fan sounds like it going to take off when precomputing POW!
 * https://github.com/nanocurrency/raiblocks/wiki/RPC-protocol#wallet-destroy, output has: "destroyed": "1"
 * Config.ini QT gui
+* Subscribe to events? In Ethereum you can use Websocket or IPC provider, and subscribe to events (needs 2 way communication). Currently we do allow RPC callback which is defined inside config.json.
