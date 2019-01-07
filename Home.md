@@ -89,3 +89,4 @@ auto result = ranges::accumulate(list_probable_rep_weights, static_cast<rai::uin
 * Subscribe to events? In Ethereum you can use Websocket or IPC provider, and subscribe to events (needs 2 way communication). Currently we do allow RPC callback which is defined inside config.json.
 * Eco POW in config.ini? Instead of doing it as fast as possible and make the CPU sound like it's taking off. Have an option to sleep in-between? https://1nano.co/receiving-nano/
 * README.md https://travis-ci.org/nanocurrency/raiblocks is incorrect
+* store_iterator Make our iterators "range for aware" https://stackoverflow.com/questions/8164567/how-to-make-my-custom-type-to-work-with-range-based-for-loops
