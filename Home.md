@@ -17,7 +17,7 @@ For instance, boost callable traits:
 https://www.boost.org/doc/libs/1_68_0/libs/callable_traits/doc/html/index.html
 
 https://github.com/nanocurrency/raiblocks/pull/1273/files
-* Wiki "Build instructions" incorrect boost path
+~~* Wiki "Build instructions" incorrect boost path~~
 * Use flat_map, sorted vector or custom block allocator, instead of raw std::map. #define BOOST_POOL_NO_MT#include <boost/pool/pool_alloc.hpp>#include <list>int main(){   typedef boost::fast_pool_allocator<int,     boost::default_user_allocator_new_delete,     boost::details::pool::default_mutex,     64, 128> allocator;   std::list<int, allocator> l;   for (int i = 0; i < 1000; ++i)     l.push_back(i);   l.clear();   boost::singleton_pool<boost::fast_pool_allocator_tag, sizeof(int)>::     purge_memory(); }
 
 From https://theboostcpplibraries.com/boost.pool
