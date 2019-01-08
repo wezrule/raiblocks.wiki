@@ -57,7 +57,7 @@ for (auto i (node.wallets.items.begin ()), n (node.wallets.items.end ()); i != n
 
 It is the old iterator style for loop, use a ranged for loop (I've seen them elsewhere in the code, but it should be consistent)
 for (auto wallet :: node.wallets.items) { }
-* Why is a std::deque used in node.cpp line 3271? This data structure is generally only used when it is desirable to insert at the beginning (in addition to the end), otherwise a std::vector is more beneficial. 
+~~* Why is a std::deque used in node.cpp line 3271? This data structure is generally only used when it is desirable to insert at the beginning (in addition to the end), otherwise a std::vector is more beneficial.~~
 * 6 - Raw for loops don't show intent like a standard algorithm does, and I prefer to use an algorithm where possible. In the same area of code, replace the whole loop with something like:
 std::transform(roots.begin(), roots.end(), std::back_inserter(result), [](const auto& root) { return root->election->status.winner; }
 
@@ -80,11 +80,11 @@ auto result = ranges::accumulate(list_probable_rep_weights, static_cast<rai::uin
 * Order of includes should be grouped by most dependent to least to make sure header files contain all necessary include dependencies to be parsed.
 * common.hpp - make deserialize virtual? seems strange it is not as seems part of the interface. to_bytes could return unique_ptr?
 * lib/utility.hpp, should observer_set, notify() use std::forward for the variadic template?
-* entry.cpp - a lot of hardcoded strings
+~~* entry.cpp - a lot of hardcoded strings~~
 * Multi-lingual?
 * openclwork.cpp use C++ API with exceptions rather than error codes
 * opencl not enabled by default. My CPU fan sounds like it going to take off when precomputing POW!
-* https://github.com/nanocurrency/raiblocks/wiki/RPC-protocol#wallet-destroy, output has: "destroyed": "1"
+~~* https://github.com/nanocurrency/raiblocks/wiki/RPC-protocol#wallet-destroy, output has: "destroyed": "1"~~
 * Config.ini QT gui
 * Subscribe to events? In Ethereum you can use Websocket or IPC provider, and subscribe to events (needs 2 way communication). Currently we do allow RPC callback which is defined inside config.json.
 * Eco POW in config.ini? Instead of doing it as fast as possible and make the CPU sound like it's taking off. Have an option to sleep in-between? https://1nano.co/receiving-nano/
