@@ -90,3 +90,4 @@ auto result = ranges::accumulate(list_probable_rep_weights, static_cast<rai::uin
 * Eco POW in config.ini? Instead of doing it as fast as possible and make the CPU sound like it's taking off. Have an option to sleep in-between? https://1nano.co/receiving-nano/
 * README.md https://travis-ci.org/nanocurrency/raiblocks is incorrect
 * store_iterator Make our iterators "range for aware" https://stackoverflow.com/questions/8164567/how-to-make-my-custom-type-to-work-with-range-based-for-loops
+* secure_zero_memory - Remove any form of keys from the stack/heap after use.
