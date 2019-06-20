@@ -75,7 +75,7 @@ auto result = ranges::accumulate(list_probable_rep_weights, static_cast<rai::uin
 
 (I'm sure there's many other useful algorithms that can be used...).
 * Can precompiled headers speed up build? It's mostly dependencies which take time I think. Need to measure.
-* Too many public variables. Encapsulation, well defined inheritances...
+* Too many public variables. Encapsulation, well defined interfaces..
 * rpc.hpp mrai_ should be swapped to be consistent. same with payment & work
 * Order of includes should be grouped by most dependent to least to make sure header files contain all necessary include dependencies to be parsed.
 * common.hpp - make deserialize virtual? seems strange it is not as seems part of the interface. to_bytes could return unique_ptr?
@@ -86,8 +86,9 @@ auto result = ranges::accumulate(list_probable_rep_weights, static_cast<rai::uin
 * opencl not enabled by default. My CPU fan sounds like it going to take off when precomputing POW!
 * ~~https://github.com/nanocurrency/raiblocks/wiki/RPC-protocol#wallet-destroy, output has: "destroyed": "1"~~
 * Config.ini QT gui
-* Subscribe to events? In Ethereum you can use Websocket or IPC provider, and subscribe to events (needs 2 way communication). Currently we do allow RPC callback which is defined inside config.json.
-* Eco POW in config.ini? Instead of doing it as fast as possible and make the CPU sound like it's taking off. Have an option to sleep in-between? https://1nano.co/receiving-nano/
-* README.md https://travis-ci.org/nanocurrency/raiblocks is incorrect
+~~* Subscribe to events? In Ethereum you can use Websocket or IPC provider, and subscribe to events (needs 2 way communication). Currently we do allow RPC callback which is defined inside config.json.~~
+~~* Eco POW in config.ini? Instead of doing it as fast as possible and make the CPU sound like it's taking off. Have an option to sleep in-between? https://1nano.co/receiving-nano/~~
+~~* README.md https://travis-ci.org/nanocurrency/raiblocks is incorrect~~
 * store_iterator Make our iterators "range for aware" https://stackoverflow.com/questions/8164567/how-to-make-my-custom-type-to-work-with-range-based-for-loops
 * secure_zero_memory - Remove any form of keys from the stack/heap after use.
+* Improve compile-time performance by moving templates to source file and explicitly instantiate ones we know we need. Like with nano::timer. all the common std::chrono variants, or just ones we are using.
