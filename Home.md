@@ -77,7 +77,7 @@ auto result = ranges::accumulate(list_probable_rep_weights, static_cast<rai::uin
 * Can precompiled headers speed up build? It's mostly dependencies which take time I think. Need to measure.
 * Too many public variables. Encapsulation, well defined interfaces..
 * rpc.hpp mrai_ should be swapped to be consistent. same with payment & work
-* Order of includes should be grouped by most dependent to least to make sure header files contain all necessary include dependencies to be parsed.
+~~* Order of includes should be grouped by most dependent to least to make sure header files contain all necessary include dependencies to be parsed.~~
 * common.hpp - make deserialize virtual? seems strange it is not as seems part of the interface. to_bytes could return unique_ptr?
 * lib/utility.hpp, should observer_set, notify() use std::forward for the variadic template?
 ~~* entry.cpp - a lot of hardcoded strings~~
